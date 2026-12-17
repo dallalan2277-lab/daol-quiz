@@ -153,14 +153,14 @@ h1 em { font-style: normal; background: var(--coin); color: var(--coin-ink); pad
 </svg></div>
     <div>
       <h1><em>다올</em> 퀴즈 🧠</h1>
-      <p class="lead">5문제 풀고 간식 받아 가요!</p>
+      <p class="lead">누구나 5문제에 도전해요!</p>
     </div>
   </div>
   <ul class="rules">
     <li><span class="e">📝</span><span><b>5문제</b>예요. 학교생활 1 + 경제 3 + 마켓 작전 1</span></li>
     <li><span class="e">⏱️</span><span>약 <b>2분</b>이면 끝나요</span></li>
-    <li><span class="e">🍬</span><span>틀려도 괜찮아요! <b>끝까지 풀면 간식</b>을 받아요</span></li>
-    <li><span class="e">🏅</span><span><b>4개 이상</b> 맞히면 '경제왕' 스탬프도 쾅!</span></li>
+    <li><span class="e">🍬</span><span><b>코인 카드를 받지 않은 학생과 방문객</b>은 끝까지 풀면 간식을 받아요</span></li>
+    <li><span class="e">🏅</span><span><b>4개 이상</b> 맞히면 화면에 ‘경제왕’ 배지가 떠요</span></li>
     <li><span class="e">✋</span><span>한 사람 <b>한 번</b>만 할 수 있어요</span></li>
   </ul>
   <button class="big" id="startBtn" type="button">퀴즈 시작! 🚀</button>
@@ -225,8 +225,8 @@ h1 em { font-style: normal; background: var(--coin); color: var(--coin-ink); pad
   <p class="score"><b id="score">0</b> / 5 정답</p>
   <div class="king" id="king" hidden>🏅 경제왕 등극!</div>
   <div class="ticket">
-    <span class="t">🍬 간식 받으러 가요!</span>
-    <span class="s" id="ticketMsg">도우미에게 이 화면을 보여 주세요.</span>
+    <span class="t">🍬 간식 안내</span>
+    <span class="s" id="ticketMsg">코인 카드를 받지 않은 학생과 방문객은 도우미에게 이 화면을 보여 주고 간식을 받아요.</span>
     <span class="stamp" id="stampTime"></span>
   </div>
   <button class="big" id="doneBtn" type="button">다음 친구에게 넘기기 👋</button>
@@ -349,9 +349,7 @@ function finish() {
   var c = readCount(); c.done++; if (king) c.king++; saveCount(c); renderCount();
   $('#score').textContent = S.score;
   $('#king').hidden = !king;
-  $('#ticketMsg').textContent = king
-    ? '도우미에게 이 화면을 보여 주고, 간식 + 경제왕 스탬프를 받아요!'
-    : '도우미에게 이 화면을 보여 주고 간식을 받아요. 손등 스탬프도 꾹!';
+  $('#ticketMsg').textContent = '코인 카드를 받지 않은 학생과 방문객은 도우미에게 이 화면을 보여 주고 간식을 받아요.';
   var d = new Date();
   $('#stampTime').textContent = '완주 시각 ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   show('s-result');
